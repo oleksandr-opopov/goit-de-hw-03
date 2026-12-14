@@ -22,3 +22,12 @@ python -m venv .venv && .venv/bin/pip install pyspark
 | 6. Топ-3 категорії, вік 18–25 | [p6_top3_18_25.png](screenshots/p6_top3_18_25.png) |
 
 Топ-3 для 18–25 років: **Home 29.9%**, **Sports 25.71%**, **Electronics 20.67%**.
+
+## Інші формати Spark
+
+[`transform.py`](transform.py) конвертує CSV у Parquet, JSON та ORC (`data/<format>/<table>`), перечитує кожен формат,
+повторює аналіз і перевіряє (`assert`), що результат збігається з CSV.
+
+```bash
+.venv/bin/python transform.py
+```
