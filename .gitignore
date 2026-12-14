@@ -2,4 +2,6 @@
 .DS_Store
 __pycache__/
 *.zip
-data/
+data/temp/
+data/output/
+data/input/*/*/

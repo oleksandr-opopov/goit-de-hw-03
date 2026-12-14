@@ -5,9 +5,9 @@ spark = SparkSession.builder.appName("goit-de-hw-03").getOrCreate()
 spark.sparkContext.setLogLevel("ERROR")
 
 # 1. Load each CSV into its own DataFrame
-users_df = spark.read.csv("users.csv", header=True, inferSchema=True)
-purchases_df = spark.read.csv("purchases.csv", header=True, inferSchema=True)
-products_df = spark.read.csv("products.csv", header=True, inferSchema=True)
+users_df = spark.read.csv("data/input/csv/users.csv", header=True, inferSchema=True)
+purchases_df = spark.read.csv("data/input/csv/purchases.csv", header=True, inferSchema=True)
+products_df = spark.read.csv("data/input/csv/products.csv", header=True, inferSchema=True)
 
 print("=== 1. Raw data ===")
 for name, df in [("users", users_df), ("purchases", purchases_df), ("products", products_df)]:

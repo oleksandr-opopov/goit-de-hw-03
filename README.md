@@ -1,6 +1,6 @@
 # goit-de-hw-03 — Аналіз даних у PySpark
 
-Скрипт [`main.py`](main.py) виконує всі 6 кроків завдання над `users.csv`, `purchases.csv`, `products.csv`.
+Скрипт [`main.py`](main.py) виконує всі 6 кроків завдання над `data/input/csv/{users,purchases,products}.csv`.
 Сума покупки = `quantity * price`.
 
 ## Запуск
@@ -23,10 +23,11 @@ python -m venv .venv && .venv/bin/pip install pyspark
 
 Топ-3 для 18–25 років: **Home 29.9%**, **Sports 25.71%**, **Electronics 20.67%**.
 
-## Інші формати Spark
+## Інші формати Spark і бенчмарк
 
-[`transform.py`](transform.py) конвертує CSV у Parquet, JSON та ORC (`data/<format>/<table>`), перечитує кожен формат,
-повторює аналіз і перевіряє (`assert`), що результат збігається з CSV.
+[`transform.py`](transform.py) конвертує дані в CSV, JSON, Parquet, ORC, Avro та XML
+(`data/input|temp|output/<format>`), повторює аналіз у кожному форматі, перевіряє збіг результатів і робить бенчмарк.
+Детальний опис форматів і результати бенчмарку — у [DETAILS.md](DETAILS.md).
 
 ```bash
 .venv/bin/python transform.py
