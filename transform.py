@@ -88,7 +88,7 @@ def analyze(sales):
 
 
 def same(a, b):
-    # ponytail: tolerance because float sums over many rows depend on summation order per format
+    # tolerance because float sums over many rows depend on summation order per format
     return len(a) == len(b) and all(
         x.category == y.category and all(abs(x[k] - y[k]) < 0.01 for k in x.asDict() if k != "category")
         for x, y in zip(a, b)
